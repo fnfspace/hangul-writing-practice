@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>하루 한글 | 단어 따라 쓰기</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="하루 한글 홈">
+        <span class="brand-mark" aria-hidden="true">한</span>
+        <span class="brand-name">하루 한글<span>차근차근, 한 글자씩</span></span>
+      </a>
+      <button id="homeButton" class="home-button" aria-label="처음으로" title="처음으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9M9 21v-7h6v7"></path>
+        </svg>
+        <span>처음으로</span>
+      </button>
+    </header>
+
+    <section id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> 오늘의 한글 연습</span>
+          <h1>천천히 써 볼수록<br>더 또렷해지는 한글</h1>
+          <p>좋아하는 단어를 골라 한 획씩 따라 써 보세요.</p>
+          <div class="hero-hint"><span aria-hidden="true">✦</span> 준비되면 아래에서 초성을 골라 주세요.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-letter letter-one">가</span>
+          <span class="hero-letter letter-two">나</span>
+          <span class="hero-letter letter-three">한</span>
+          <span class="hero-sparkle sparkle-one">✳</span>
+          <span class="hero-sparkle sparkle-two">·</span>
+        </div>
+      </div>
+
+      <div class="content-card chooser-card">
+        <div class="section-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>어떤 초성으로 시작할까요?</h2>
+            <p>글자를 누르면 단어를 골라볼 수 있어요.</p>
+          </div>
+        </div>
+        <div id="initials" class="choices initial-grid" aria-label="초성 선택"></div>
+        <div class="random-prompt">
+          <div class="random-icon" aria-hidden="true">✦</div>
+          <div class="random-copy">
+            <strong>오늘의 단어를 추천받아 볼까요?</strong>
+            <span>무작위 단어로 바로 연습을 시작해요.</span>
+          </div>
+          <button id="randomWord" class="random-button">단어 추천 <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="randomEmpty" class="note error" hidden>따라 쓸 수 있는 단어가 없습니다. 획 데이터를 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <section id="wordList" class="content-card word-card" hidden>
+      <div class="section-heading">
+        <span class="step-number">02</span>
+        <div>
+          <h2 id="listTitle"></h2>
+          <p>마음에 드는 단어를 눌러 연습을 시작해요.</p>
+        </div>
+      </div>
+      <div id="words" class="choices words-grid"></div>
+      <p id="empty" class="note empty-state" hidden>아직 이 초성으로 시작하는 단어가 없어요.</p>
+    </section>
+
+    <section id="tracing" class="trace-page" hidden>
+      <div class="trace-titlebar">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> 오늘의 연습 단어</span>
+          <strong id="selectedWord" class="selected-word"></strong>
+        </div>
+        <button id="reset" class="reset-button"><span aria-hidden="true">↻</span> 다시 쓰기</button>
+      </div>
+      <div hidden>
+        <label>선 굵기 <input id="width" type="range" min="40" max="240" step="2" value="100"><output id="widthOut">100</output></label>
+        <label>속도 <input id="speed" type="range" min="10" max="200" step="2" value="50"><output id="speedOut">50%</output></label>
+        <label>획 간격 <input id="gap" type="range" min="0" max="1500" step="50" value="300"><output id="gapOut">300ms</output></label>
+        <label>시작/끝 허용 범위 <input id="tol" type="range" min="60" max="400" step="10" value="160"><output id="tolOut">160</output></label>
+      </div>
+      <p class="note trace-tip"><span aria-hidden="true">☝</span> 시범 글자를 누르면 그 글자부터 다시 볼 수 있어요.</p>
+      <p id="note" class="note error" role="status"></p>
+
+      <article class="practice-card">
+        <div class="heading">
+          <span class="step-number">01</span>
+          <div class="heading-copy"><h2>먼저 눈으로 익혀요</h2><p>획이 그려지는 순서를 천천히 살펴보세요.</p></div>
+          <span id="progress" class="status progress-status"></span>
+        </div>
+        <div class="board demo-board"><div id="examples" class="row"></div></div>
+      </article>
+
+      <article class="practice-card">
+        <div class="heading">
+          <span class="step-number step-number-warm">02</span>
+          <div class="heading-copy"><h2>이제 직접 써 봐요</h2><p>표시된 시작점에서 획을 이어 써 보세요.</p></div>
+          <span id="status" class="status live-status" role="status"></span>
+        </div>
+        <div class="board practice-board"><div id="practice" class="row"></div></div>
+      </article>
+
+      <nav class="word-nav" aria-label="단어 이동">
+        <button id="previousWord"><span aria-hidden="true">←</span> 이전 단어</button>
+        <button id="nextWord">다음 단어 <span aria-hidden="true">→</span></button>
+      </nav>
+    </section>
+  </main>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
