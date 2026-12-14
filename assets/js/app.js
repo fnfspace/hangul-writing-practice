@@ -175,4 +175,5 @@ $('nextWord').onclick=()=>{if(randomMode){startRandomWord();return;}const words=
 width.oninput=setWidths;speed.oninput=()=>$('speedOut').textContent=speed.value+'%';gap.oninput=()=>$('gapOut').textContent=gap.value+'ms';
 $('tol').oninput=()=>$('tolOut').textContent=$('tol').value;
 const boards=[...document.querySelectorAll('.board')];boards.forEach((board,index)=>board.addEventListener('scroll',()=>{boards[1-index].scrollLeft=board.scrollLeft;}));
+boards.forEach(board=>board.addEventListener('contextmenu',event=>event.preventDefault()));
 document.addEventListener('pointermove',moveStroke);document.addEventListener('pointerup',endStroke);document.addEventListener('pointercancel',endStroke);
